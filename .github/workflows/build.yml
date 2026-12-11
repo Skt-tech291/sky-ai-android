@@ -11,6 +11,8 @@ jobs:
         run: |
           mkdir -p build_src
           unzip -q SkyAI-Android.zip -d build_src
+          sed -i 's/android:label="Sky"/android:label="Sky AI"/' build_src/app/src/main/AndroidManifest.xml
+          grep label build_src/app/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         if: ${{ hashFiles('SkyAI-Android.zip') != '' }}
         with: { distribution: temurin, java-version: 17 }
@@ -31,4 +33,4 @@ jobs:
         run: cp build_src/app/build/outputs/apk/debug/app-debug.apk Sky.apk
       - uses: softprops/action-gh-release@v2
         if: ${{ hashFiles('SkyAI-Android.zip') != '' }}
-        with: { tag_name: apk-latest, name: Sky APK, files: Sky.apk, make_latest: true }
+        with: { tag_name: apk-latest, name: Sky AI APK, files: Sky.apk, make_latest: true }
